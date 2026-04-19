@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Ahmed Essam</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="portfolio-body">
+    <nav class="analytics-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics Pro</span>
+            </div>
+            <div class="nav-controls">
+                <div class="date-range">
+                    <button class="range-btn active" data-range="7d">7 Days</button>
+                    <button class="range-btn" data-range="30d">30 Days</button>
+                    <button class="range-btn" data-range="90d">90 Days</button>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search metrics..." id="searchInput">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="analytics-hero">
+        <div class="hero-content">
+            <h1>Analytics Dashboard</h1>
+            <p>Real-time data visualization with advanced filtering and interactive charts</p>
+        </div>
+    </header>
+
+    <main class="analytics-main">
+        <div class="container">
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card revenue">
+                    <div class="kpi-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-number" data-target="45230">$45,230</div>
+                        <div class="kpi-label">Total Revenue</div>
+                        <div class="kpi-change positive">+12.5%</div>
+                    </div>
+                </div>
+                <div class="kpi-card users">
+                    <div class="kpi-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-number" data-target="15420">15.4K</div>
+                        <div class="kpi-label">Total Users</div>
+                        <div class="kpi-change positive">+8.2%</div>
+                    </div>
+                </div>
+                <div class="kpi-card orders">
+                    <div class="kpi-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-number" data-target="124">124</div>
+                        <div class="kpi-label">Orders</div>
+                        <div class="kpi-change positive">+25%</div>
+                    </div>
+                </div>
+                <div class="kpi-card conversion">
+                    <div class="kpi-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-number" data-target="3.2">3.2%</div>
+                        <div class="kpi-label">Conversion</div>
+                        <div class="kpi-change negative">-0.5%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Sales Overview</h3>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" data-chart="line">Line</button>
+                            <button class="chart-btn" data-chart="bar">Bar</button>
+                        </div>
+                    </div>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>User Growth</h3>
+                    </div>
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="data-section">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Recent Orders</h3>
+                        <div class="table-controls">
+                            <input type="text" placeholder="Search orders..." class="table-search">
+                            <select class="table-filter">
+                                <option>All Status</option>
+                                <option>Pending</option>
+                                <option>Shipped</option>
+                                <option>Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTable">
+                                <!-- Dynamic data -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Analytics Dashboard Demo by Ahmed Essam | <a href="../portfolio.html#projects">← Back to Portfolio</a></p>
+        </div>
+    </footer>
+
+    <script src="analytics.js"></script>
+</body>
+</html>
+
